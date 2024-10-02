@@ -18,7 +18,7 @@ best_sf <- sf::read_sf(paste0(dataset_path, "ForestInventories/IFN/Products/Coor
 
 for(province in provinces) {
   ifn_file <- paste0(dataset_path, "ForestInventories/IFN_forestables/Products/", ifn, "/", province, ".rds")
-  file_out <- paste0("Products/SpParamsES/",ifn,"/nosoilmod/", ifn, "_",province,"_nosoilmod_WGS84.rds")
+  file_out <- paste0("data/SpParamsES/",ifn,"/nosoilmod/", ifn, "_",province,"_nosoilmod_WGS84.rds")
   
   if((!file.exists(file_out) || overwrite) && file.exists(ifn_file)) {
     cli::cli_h1(paste0(ifn, " PROVINCE: ", province))

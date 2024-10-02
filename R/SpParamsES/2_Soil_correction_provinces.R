@@ -3,15 +3,15 @@
 # Control parameters
 provinces <- c("01","02","03","04", "05","06", "07", "08", "09",
                as.character(10:50))
-ifn <- "IFN3"
+ifn <- "IFN2"
 progress <- FALSE
 overwrite <- TRUE
 dataset_path <- "~/OneDrive/EMF_datasets/"
 
 # Data loading ----------------------------------------------------------
 for(province in provinces) {
-  orig_file <- paste0("Products/SpParamsES/",ifn,"/nosoilmod/", ifn, "_",province,"_nosoilmod_WGS84.rds")
-  file_out <- paste0("Products/SpParamsES/",ifn,"/soilmod/", ifn, "_",province,"_soilmod_WGS84.rds")
+  orig_file <- paste0("data/SpParamsES/",ifn,"/nosoilmod/", ifn, "_",province,"_nosoilmod_WGS84.rds")
+  file_out <- paste0("data/SpParamsES/",ifn,"/soilmod/", ifn, "_",province,"_soilmod_WGS84.rds")
   
   if((!file.exists(file_out) || overwrite) && file.exists(orig_file)) {
     cli::cli_h1(paste0(ifn, " PROVINCE: ", province))

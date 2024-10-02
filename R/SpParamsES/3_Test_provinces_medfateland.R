@@ -3,7 +3,7 @@ data(examplemeteo, package = "medfate")
 data(SpParamsES, package="traits4models")
 
 test_province <- function(ifn, province, control = medfate::defaultControl()) {
-  file_test <- paste0("Products/SpParamsES/", ifn,"/soilmod/",ifn,"_", province, "_soilmod_WGS84.rds")
+  file_test <- paste0("data/SpParamsES/", ifn,"/soilmod/",ifn,"_", province, "_soilmod_WGS84.rds")
   if(file.exists(file_test)) {
     cli::cli_h1(paste0("Testing ", ifn, " province ", province))
     cli::cli_progress_step("Loading")
