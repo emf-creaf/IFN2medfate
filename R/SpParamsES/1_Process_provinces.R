@@ -1,27 +1,21 @@
 # Creates sf objects to be used in package medfateland for IFN data
-
-# Control parameters
-provinces <- c("01","02","03","04", "05","06", "07", "08", "09",
-               as.character(10:50))
-ifn <- "IFN3"
-progress <- FALSE
-overwrite <- TRUE
-dataset_path <- "~/OneDrive/EMF_datasets/"
-
-soilgrids_peninsula_path <- paste0(dataset_path,"Soils/Sources/Global/SoilGrids/Spain/")
-soilgrids_canarias_path <- paste0(dataset_path,"Soils/Sources/Global/SoilGrids/Canarias/")
-
-
-# Data loading ----------------------------------------------------------
-cli::cli_progress_step("Best coordinate loading")
-best_sf <- sf::read_sf(paste0(dataset_path, "ForestInventories/IFN/Products/Coordinates/", ifn,"_spain_best_ETRS89H30.gpkg")) 
-
-for(province in provinces) {
+process_province<-function(ifn,
+                           province,
+                           progress  = FALSE) {
+  # Control parameters
+  dataset_path <- "~/OneDrive/EMF_datasets/"
+  soilgrids_peninsula_path <- paste0(dataset_path,"Soils/Sources/Global/SoilGrids/Spain/")
+  soilgrids_canarias_path <- paste0(dataset_path,"Soils/Sources/Global/SoilGrids/Canarias/")
+  
+  
+  # Data loading ----------------------------------------------------------
+  cli::cli_progress_step("Best coordinate loading")
+  best_sf <- sf::read_sf(paste0(dataset_path, "ForestInventories/IFN/Products/Coordinates/", ifn,"_spain_best_ETRS89H30.gpkg")) 
+  
   ifn_file <- paste0(dataset_path, "ForestInventories/IFN_forestables/Products/", ifn, "/", province, ".rds")
   file_out <- paste0("data/SpParamsES/",ifn,"/nosoilmod/", ifn, "_",province,"_nosoilmod_WGS84.rds")
-  
-  if((!file.exists(file_out) || overwrite) && file.exists(ifn_file)) {
-    cli::cli_h1(paste0(ifn, " PROVINCE: ", province))
+  if(file.exists(ifn_file)) {
+    cli::cli_h1(paste0("CREATING sf for ", ifn, " PROVINCE: ", province))
     # IFN loading -------------------------------------------------------------
     ifn_forestables <- readRDS(ifn_file)
     cli::cli_progress_step(paste0("IFN loaded. ", nrow(ifn_forestables), " plots"))
@@ -70,8 +64,8 @@ for(province in provinces) {
     if(nrow(ifn_prov_best)>0) {
       cli::cli_progress_step(paste0("Processing ", nrow(ifn_prov_best), " plots with 'best' coordinates"))
       y_best <- ifn_prov_best |> 
-         medfateland::parse_forestable(keepUnfilteredCopy = TRUE, 
-                                       progress = progress)
+        medfateland::parse_forestable(keepUnfilteredCopy = TRUE, 
+                                      progress = progress)
     } else {
       y_best <- NULL
     }
@@ -109,7 +103,7 @@ for(province in provinces) {
       # Soils -------------------------------------------------------------------
       cli::cli_progress_step("SoilGrids")
       y_3 <- medfateland::add_soilgrids(y_2, soilgrids_path = soilgrids_path, progress = progress)
-
+      
       cli::cli_progress_step("Check soils")
       medfateland::check_soils(y_3)
       
@@ -118,6 +112,11 @@ for(province in provinces) {
       saveRDS(object = y_3, 
               file = file_out) 
       cli::cli_progress_done()
+      return(file_out)
     }
   }
-}
+  return(NULL)
+} 
+
+
+

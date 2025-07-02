@@ -1,9 +1,5 @@
-# Tests whether created inputs allow simulations
-data(examplemeteo, package = "medfate")
-data(SpParamsES, package="traits4models")
-
-test_province <- function(ifn, province, control = medfate::defaultControl()) {
-  file_test <- paste0("data/SpParamsES/", ifn,"/soilmod/",ifn,"_", province, "_soilmod_WGS84.rds")
+test_province <- function(file_test, 
+                          ifn, province, control = medfate::defaultControl()) {
   if(file.exists(file_test)) {
     cli::cli_h1(paste0("Testing ", ifn, " province ", province))
     cli::cli_progress_step("Loading")
@@ -18,12 +14,4 @@ test_province <- function(ifn, province, control = medfate::defaultControl()) {
                                              local_control = control, progress = FALSE)
     cli::cli_progress_done()
   }
-}
-
-provinces <- c("01","02","03","04", "05","06", "07", "08", "09",
-               as.character(10:50))
-for(ifn in c("IFN2", "IFN3", "IFN4")) {
-  for(province in provinces) {
-    test_province(ifn, province)
-  }  
 }

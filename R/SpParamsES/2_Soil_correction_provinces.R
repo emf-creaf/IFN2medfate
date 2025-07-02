@@ -1,20 +1,13 @@
-# Creates sf objects to be used in package medfateland for IFN data
-
-# Control parameters
-provinces <- c("01","02","03","04", "05","06", "07", "08", "09",
-               as.character(10:50))
-ifn <- "IFN2"
-progress <- FALSE
-overwrite <- TRUE
-dataset_path <- "~/OneDrive/EMF_datasets/"
-
-# Data loading ----------------------------------------------------------
-for(province in provinces) {
-  orig_file <- paste0("data/SpParamsES/",ifn,"/nosoilmod/", ifn, "_",province,"_nosoilmod_WGS84.rds")
+soil_correction_province<-function(orig_file,
+                                   ifn,
+                                   province,
+                                   progress  = FALSE) {
+  # Control parameters
+  dataset_path <- "~/OneDrive/EMF_datasets/"
   file_out <- paste0("data/SpParamsES/",ifn,"/soilmod/", ifn, "_",province,"_soilmod_WGS84.rds")
   
-  if((!file.exists(file_out) || overwrite) && file.exists(orig_file)) {
-    cli::cli_h1(paste0(ifn, " PROVINCE: ", province))
+  if(file.exists(orig_file)) {
+    cli::cli_h1(paste0("SOIL CORRECTION for ", ifn, " PROVINCE: ", province))
     # IFN loading -------------------------------------------------------------
     y_3 <- readRDS(orig_file)
     # Censored soil depth (cm)
@@ -44,5 +37,7 @@ for(province in provinces) {
     rm(x_vect)
     rm(x_ext)
     gc()
+    return(file_out)
   }
+  return(NULL)
 }
