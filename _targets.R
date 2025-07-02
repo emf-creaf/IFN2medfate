@@ -68,7 +68,7 @@ targets <- tar_map(
              soil_correction_province(sf_created, ifn, province),
              format = "file"),
   tar_target(test,
-             soil_correction_province(soil_corrected, ifn, province))
+             test_province(soil_corrected, ifn, province))
 )
 list(targets,
      tar_target(agg,
