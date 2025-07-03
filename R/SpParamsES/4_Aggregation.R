@@ -1,5 +1,5 @@
 # Aggregates results
-aggregate <- function() {
+aggregate <- function(...) {
   provinces <- c("01","02","03","04", "05","06", "07", "08", "09",
                  as.character(10:50))
   cat <- c("08", "17", "25", "43")

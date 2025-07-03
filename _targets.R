@@ -59,7 +59,8 @@ for(i in 1:nrow(values)) {
 }
 values <- values[is_ifn, ]
 
-targets <- tar_map(
+mapped <- tar_map(
+  unlist = FALSE, # Return a nested list from tar_map()
   values = values,
   tar_target(sf_created, 
              process_province(ifn, province),
@@ -70,6 +71,9 @@ targets <- tar_map(
   tar_target(test,
              test_province(soil_corrected, ifn, province))
 )
-list(targets,
-     tar_target(agg,
-                aggregate()))
+combined <- tar_combine(
+  agg,
+  mapped[["test"]],
+  command = aggregate(!!!.x)
+)
+list(mapped, combined)
