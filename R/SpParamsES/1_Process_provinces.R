@@ -12,7 +12,7 @@ process_province<-function(ifn,
   cli::cli_progress_step("Best coordinate loading")
   best_sf <- sf::read_sf(paste0(dataset_path, "ForestInventories/IFN/Products/Coordinates/", ifn,"_spain_best_ETRS89H30.gpkg")) 
   
-  ifn_file <- paste0(dataset_path, "ForestInventories/IFN_forestables/Products/", ifn, "/", province, ".rds")
+  ifn_file <- paste0(dataset_path, "ForestInventories/IFN_forestables/data/", ifn, "/", province, ".rds")
   file_out <- paste0("data/SpParamsES/",ifn,"/nosoilmod/", ifn, "_",province,"_nosoilmod_WGS84.rds")
   if(file.exists(ifn_file)) {
     cli::cli_h1(paste0("CREATING sf for ", ifn, " PROVINCE: ", province))
