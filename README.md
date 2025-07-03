@@ -1,21 +1,30 @@
 
 # Initialisation of IFN for medfateland
 
-## Goal
+## What the workflow does?
 
-To create `sf` objects for package **medfateland** for each province and forest inventory survey (IFN2, IFN3 and IFN4)
-  
-## Data sources
++ Creates `sf` objects for package **medfateland** for each province and forest inventory survey (IFN2, IFN3 and IFN4).
++ Tests the resulting objects using one day simulation
 
-  1. Spanish National Forest Inventory (NFI) data processed by package **forestables**
-  2. SoilGrids 2.0 
-  3. Soil depth data from Shangguan et al. (2017)
-  4. SpParamsES from package **traits4models**
+## Data dependencies
 
-## Procedure
+| Data source       | Location         |
+|-------------------|------------------|
+| Harmonized Spanish National Forest Inventory (NFI)  (by **forestables**) |`EMF_datasets/ForestInventories/IFN_forestables/`|
+| Exact IFN coordinates |       `EMF_datasets/ForestInventories/IFN/Products/Coordinates/`          |
+| PNOA MDT 25 m     |            `EMF_datasets/Topography/Products/Spain/`    |
+| SoilGrids 2.0     |  `EMF_datasets/Soils/Sources/Global/SoilGrids/`  | 
+| Soil depth data from Shangguan et al. (2017) | `EMF_datasets/Soils/Sources/Global/SoilDepth_Shangguan2017/` |
 
-### Packages required
-  1. **medfate**
-  2. **medfateland**
-  3. **traits4models**
 
+## EMF R packages dependencies
+
+|  R package  |   Functionality  |
+|-------------|------------------|
+| **medfate** | Simulation control |
+| **medfateland** | Landscape initialisation routines, simulation routines for testing |
+| **traits4models** | SpParamsES |
+
+## Outputs
+
++ `sf` objects ready for **medfateland** simulations for each province and IFN, including or not a correction of rock fragment content.

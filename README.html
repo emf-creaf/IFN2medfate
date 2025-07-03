@@ -354,32 +354,90 @@ display: none;
 
 <div id="initialisation-of-ifn-for-medfateland" class="section level1">
 <h1>Initialisation of IFN for medfateland</h1>
-<div id="goal" class="section level2">
-<h2>Goal</h2>
-<p>To create <code>sf</code> objects for package
+<div id="what-the-workflow-does" class="section level2">
+<h2>What the workflow does?</h2>
+<ul>
+<li>Creates <code>sf</code> objects for package
 <strong>medfateland</strong> for each province and forest inventory
-survey (IFN2, IFN3 and IFN4)</p>
+survey (IFN2, IFN3 and IFN4).</li>
+<li>Tests the resulting objects using one day simulation</li>
+</ul>
 </div>
-<div id="data-sources" class="section level2">
-<h2>Data sources</h2>
-<ol style="list-style-type: decimal">
-<li>Spanish National Forest Inventory (NFI) data processed by package
-<strong>forestables</strong></li>
-<li>SoilGrids 2.0</li>
-<li>Soil depth data from Shangguan et al. (2017)</li>
-<li>SpParamsES from package <strong>traits4models</strong></li>
-</ol>
+<div id="data-dependencies" class="section level2">
+<h2>Data dependencies</h2>
+<table>
+<colgroup>
+<col width="51%" />
+<col width="48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Data source</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Harmonized Spanish National Forest Inventory (NFI) (by
+<strong>forestables</strong>)</td>
+<td><code>EMF_datasets/ForestInventories/IFN_forestables/</code></td>
+</tr>
+<tr class="even">
+<td>Exact IFN coordinates</td>
+<td><code>EMF_datasets/ForestInventories/IFN/Products/Coordinates/</code></td>
+</tr>
+<tr class="odd">
+<td>PNOA MDT 25 m</td>
+<td><code>EMF_datasets/Topography/Products/Spain/</code></td>
+</tr>
+<tr class="even">
+<td>SoilGrids 2.0</td>
+<td><code>EMF_datasets/Soils/Sources/Global/SoilGrids/</code></td>
+</tr>
+<tr class="odd">
+<td>Soil depth data from Shangguan et al. (2017)</td>
+<td><code>EMF_datasets/Soils/Sources/Global/SoilDepth_Shangguan2017/</code></td>
+</tr>
+</tbody>
+</table>
 </div>
-<div id="procedure" class="section level2">
-<h2>Procedure</h2>
-<div id="packages-required" class="section level3">
-<h3>Packages required</h3>
-<ol style="list-style-type: decimal">
-<li><strong>medfate</strong></li>
-<li><strong>medfateland</strong></li>
-<li><strong>traits4models</strong></li>
-</ol>
+<div id="emf-r-packages-dependencies" class="section level2">
+<h2>EMF R packages dependencies</h2>
+<table>
+<colgroup>
+<col width="41%" />
+<col width="58%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>R package</th>
+<th>Functionality</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>medfate</strong></td>
+<td>Simulation control</td>
+</tr>
+<tr class="even">
+<td><strong>medfateland</strong></td>
+<td>Landscape initialisation routines, simulation routines for
+testing</td>
+</tr>
+<tr class="odd">
+<td><strong>traits4models</strong></td>
+<td>SpParamsES</td>
+</tr>
+</tbody>
+</table>
 </div>
+<div id="outputs" class="section level2">
+<h2>Outputs</h2>
+<ul>
+<li><code>sf</code> objects ready for <strong>medfateland</strong>
+simulations for each province and IFN, including or not a correction of
+rock fragment content.</li>
+</ul>
 </div>
 </div>
 
