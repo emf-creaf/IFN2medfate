@@ -1,9 +1,9 @@
-soil_correction_province<-function(orig_file,
+soil_correction_province<-function(dataset_path,
+                                   orig_file,
                                    ifn,
                                    province,
                                    progress  = FALSE) {
   # Control parameters
-  dataset_path <- "~/OneDrive/EMF_datasets/"
   file_out <- paste0("data/SpParamsES/",ifn,"/soilmod/", ifn, "_",province,"_soilmod_WGS84.rds")
   
   if(file.exists(orig_file)) {

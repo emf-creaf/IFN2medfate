@@ -15,6 +15,8 @@ tar_source("R/SpParamsES/2_Soil_correction_provinces.R")
 tar_source("R/SpParamsES/3_Test_provinces_medfateland.R")
 tar_source("R/SpParamsES/4_Aggregation.R")
 
+dataset_path <- "~/OneDrive/EMF_datasets/"
+
 # Replace the target list below with your own:
 values <- tidyr::expand_grid(
   ifn = c("IFN2", "IFN3", "IFN4"),
@@ -31,10 +33,10 @@ mapped <- tar_map(
   unlist = FALSE, # Return a nested list from tar_map()
   values = values,
   tar_target(sf_created, 
-             process_province(ifn, province),
+             process_province(dataset_path, ifn, province),
              format = "file"),
   tar_target(soil_corrected,
-             soil_correction_province(sf_created, ifn, province),
+             soil_correction_province(dataset_path, sf_created, ifn, province),
              format = "file"),
   tar_target(test,
              test_province(soil_corrected, ifn, province))
