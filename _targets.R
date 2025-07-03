@@ -5,8 +5,8 @@ library(tarchetypes)
 
 # Set target options:
 tar_option_set(
-  packages = c("tibble", "sf", "medfate", "medfateland", "terra", "dplyr", "cli"), # Packages that your targets need for their tasks.
-  controller = crew::crew_controller_local(workers = 5)
+  packages = c("tibble", "sf", "medfate", "medfateland", "terra", "dplyr", "cli"), 
+  controller = crew::crew_controller_local(workers = 5) # Workers to be changed in server
 )
 
 # Run the R scripts in the R/ folder with your custom functions:
@@ -15,6 +15,7 @@ tar_source("R/SpParamsES/2_Soil_correction_provinces.R")
 tar_source("R/SpParamsES/3_Test_provinces_medfateland.R")
 tar_source("R/SpParamsES/4_Aggregation.R")
 
+# Data source path to be changed in server
 dataset_path <- "~/OneDrive/EMF_datasets/"
 
 # Replace the target list below with your own:

@@ -6,24 +6,27 @@
 + Creates `sf` objects for package **medfateland** for each province and forest inventory survey (IFN2, IFN3 and IFN4).
 + Tests the resulting objects using one day simulation
 
+## Where it can be run?
++ The workflow has been developed for Miquel's **laptop**, but can be run at **EMF server**, as long as source `dataset_path` is updated in `_targets.R`.
+
 ## Data dependencies
 
-| Data source       | Location         |
-|-------------------|------------------|
-| Harmonized Spanish National Forest Inventory (NFI)  (by **forestables**) |`EMF_datasets/ForestInventories/IFN_forestables/`|
-| Exact IFN coordinates |       `EMF_datasets/ForestInventories/IFN/Products/Coordinates/`          |
-| PNOA MDT 25 m     |            `EMF_datasets/Topography/Products/Spain/`    |
-| SoilGrids 2.0     |  `EMF_datasets/Soils/Sources/Global/SoilGrids/`  | 
-| Soil depth data from Shangguan et al. (2017) | `EMF_datasets/Soils/Sources/Global/SoilDepth_Shangguan2017/` |
+| Data source       | Data location    | Previous workflow |
+|-------------------|------------------|-------------------|
+| Harmonized Spanish National Forest Inventory (NFI) |`[dataset_path]/ForestInventories/IFN_forestables/`| *IFN_forestables* |
+| Exact IFN coordinates |       `[dataset_path]/ForestInventories/IFN/Products/Coordinates/`          | |
+| PNOA MDT 25 m     |            `[dataset_path]/Topography/Products/Spain/`    | |
+| SoilGrids 2.0     |  `[dataset_path]/Soils/Sources/Global/SoilGrids/`  | |
+| Soil depth data from Shangguan et al. (2017) | `[dataset_path]/Soils/Sources/Global/SoilDepth_Shangguan2017/` | |
 
 
 ## EMF R packages dependencies
 
-|  R package  |   Functionality  |
+|  R package  |   Functionality provided  |
 |-------------|------------------|
-| **medfate** | Simulation control |
+| **medfate** | Simulation control parameters |
 | **medfateland** | Landscape initialisation routines, simulation routines for testing |
-| **traits4models** | SpParamsES |
+| **traits4models** | Dataset `SpParamsES` |
 
 ## Outputs
 
