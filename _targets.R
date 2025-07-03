@@ -24,7 +24,7 @@ values <- tidyr::expand_grid(
 )
 is_ifn  <- rep(TRUE, nrow(values))
 for(i in 1:nrow(values)) {
-  is_ifn[i] <-  file.exists(paste0("~/OneDrive/EMF_datasets/", 
+  is_ifn[i] <-  file.exists(paste0(dataset_path, 
                                    "ForestInventories/IFN_forestables/data/", values$ifn[i], 
                                    "/", values$ifn[i],"_", values$province[i], ".rds"))
 }
