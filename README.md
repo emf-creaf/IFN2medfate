@@ -7,16 +7,15 @@
 + Tests the resulting objects using one day simulation
 
 ## Where it can be run?
-+ The workflow has been developed for Miquel's **laptop**, but can be run at **EMF server**, as long as source `emf_dataset_path`  
-is updated in `_targets.R`.
++ The workflow has been developed for Miquel's **laptop**, but can be run at **EMF server**, as long as source `emf_dataset_path` is updated in `_targets.R`.
 
 ## Data dependencies
 
 | Data source       | Data location    | Previous workflow |
 |-------------------|------------------|-------------------|
 | Harmonized Spanish National Forest Inventory (NFI) |`[emf_dataset_path]/ForestInventories/IFN_forestables/`| *IFN_forestables* |
-| Exact IFN coordinates |       `[mcaceres_dataset_path]/ForestInventories/IFN/Coordinates/`          | |
-| PNOA MDT 25 m     |            `[emf_dataset_path]/Topography/Spain/`    | |
+| Exact IFN coordinates |       `[emf_dataset_path]/ForestInventories/IFN_coordinates/`          | |
+| PNOA MDT 25 m     |            `[emf_dataset_path]/Topography/Spain/PNOA_MDT25_PROVINCES_ETRS89/`    | |
 | SoilGrids 2.0     |  `[emf_dataset_path]/Soils/Global/SoilGrids/`  | |
 | Soil depth data from Shangguan et al. (2017) | `[emf_dataset_path]/Soils/Global/SoilDepth_Shangguan2017/` | |
 
