@@ -1,33 +1,33 @@
 # Creates sf objects to be used in package medfateland for IFN data
-process_province<-function(dataset_path,
+process_province<-function(emf_dataset_path,
                            ifn,
                            province,
                            progress  = FALSE) {
   # Control parameters
-  soilgrids_peninsula_path <- paste0(dataset_path,"Soils/Sources/Global/SoilGrids/Spain/")
-  soilgrids_canarias_path <- paste0(dataset_path,"Soils/Sources/Global/SoilGrids/Canarias/")
+  soilgrids_peninsula_path <- paste0(emf_dataset_path,"Soils/Global/SoilGrids/Spain/")
+  soilgrids_canarias_path <- paste0(emf_dataset_path,"Soils/Global/SoilGrids/Canarias/")
   
   
   # Data loading ----------------------------------------------------------
   cli::cli_progress_step("Best coordinate loading")
-  best_sf <- sf::read_sf(paste0(dataset_path, "ForestInventories/IFN/Products/Coordinates/", ifn,"_spain_best_ETRS89H30.gpkg")) 
+  best_sf <- sf::read_sf(paste0(emf_dataset_path, "ForestInventories/IFN_coordinates/", ifn,"_spain_best_ETRS89H30.gpkg")) 
   
-  ifn_file <- paste0(dataset_path, "ForestInventories/IFN_forestables/data/",ifn,"/", ifn, "_", province, ".rds")
+  ifn_file <- paste0(emf_dataset_path, "ForestInventories/IFN_forestables/", tolower(ifn), "_", province, ".rds")
   file_out <- paste0("data/SpParamsES/",ifn,"/nosoilmod/", ifn, "_",province,"_nosoilmod_WGS84.rds")
   if(file.exists(ifn_file)) {
     cli::cli_h1(paste0("CREATING sf for ", ifn, " PROVINCE: ", province))
     # IFN loading -------------------------------------------------------------
-    ifn_forestables <- readRDS(ifn_file)
+    ifn_forestables <- readRDS(ifn_file) 
     cli::cli_progress_step(paste0("IFN loaded. ", nrow(ifn_forestables), " plots"))
     
     # Digital elevation model
     cli::cli_progress_step("DEM loading")
     if(province %in% c("35","38")) {
       soilgrids_path <- soilgrids_canarias_path
-      dem <- terra::rast(paste0(dataset_path,"Topography/Products/Spain/PNOA_MDT25_P", province,"_ETRS89_H28.tif"))
+      dem <- terra::rast(paste0(emf_dataset_path,"Topography/Spain/PNOA_MDT25_PROVINCES_ETRS89/PNOA_MDT25_P", province,"_ETRS89_H28.tif"))
     } else {
       soilgrids_path <- soilgrids_peninsula_path
-      dem <- terra::rast(paste0(dataset_path,"Topography/Products/Spain/PNOA_MDT25_P", province,"_ETRS89_H30.tif"))
+      dem <- terra::rast(paste0(emf_dataset_path,"Topography/Spain/PNOA_MDT25_PROVINCES_ETRS89/PNOA_MDT25_P", province,"_ETRS89_H30.tif"))
     }
     # Plots with precise coordinates -----------------------------------------------------
     #Remove unnecessary fields
@@ -42,6 +42,7 @@ process_province<-function(dataset_path,
     ## Subset of plots that have best coordinates
     if(ifn %in% c("IFN3", "IFN4")) {
       ifn_prov_best <- ifn_forestables |> 
+        dplyr::mutate(province_code = substr(id_unique_code, 1,2)) |>
         dplyr::select(-coordx, -coordy, -coord_sys, -crs) |>
         dplyr::left_join(best_sf_join, 
                          by=c(province_code = "Provincia", plot = "Estadillo", class = "Clase", subclass = "Subclase"))|>
@@ -52,6 +53,7 @@ process_province<-function(dataset_path,
         sf::st_transform(crs = 4326)
     } else {
       ifn_prov_best <- ifn_forestables |> 
+        dplyr::mutate(province_code = substr(id_unique_code, 1,2)) |>
         dplyr::select(-coordx, -coordy, -coord_sys, -crs) |>
         dplyr::left_join(best_sf_join, 
                          by=c(province_code = "Provincia", plot = "Estadillo"))|>
@@ -64,6 +66,7 @@ process_province<-function(dataset_path,
     if(nrow(ifn_prov_best)>0) {
       cli::cli_progress_step(paste0("Processing ", nrow(ifn_prov_best), " plots with 'best' coordinates"))
       y_best <- ifn_prov_best |> 
+        dplyr::mutate(version = ifn) |>
         medfateland::parse_forestable(keepUnfilteredCopy = TRUE, 
                                       progress = progress)
     } else {
@@ -75,6 +78,7 @@ process_province<-function(dataset_path,
     if(nrow(ifn_prov_other)>0) {
       cli::cli_progress_step(paste0("Processing ", nrow(ifn_prov_other), " remaining plots"))
       y_other <- ifn_prov_other |>
+        dplyr::mutate(version = ifn) |>
         medfateland::parse_forestable(keepUnfilteredCopy = TRUE, 
                                       progress = progress)
       cli::cli_progress_step("Merging")
@@ -112,7 +116,7 @@ process_province<-function(dataset_path,
       saveRDS(object = y_3, 
               file = file_out) 
       cli::cli_progress_done()
-      return(file_out)
+      return(y_3)
     }
   }
   return(NULL)
