@@ -7,8 +7,8 @@
 + Tests the resulting objects using one day simulation
 
 ## Where it can be run?
-+ The workflow has been developed for Miquel's **laptop**, but can be run at **EMF server**, as long as source `emf_dataset_path` and `mcaceres_dataset_path` 
-are updated in `_targets.R`.
++ The workflow has been developed for Miquel's **laptop**, but can be run at **EMF server**, as long as source `emf_dataset_path`  
+is updated in `_targets.R`.
 
 ## Data dependencies
 
