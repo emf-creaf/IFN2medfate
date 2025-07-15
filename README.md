@@ -11,9 +11,9 @@
 
 ## Data dependencies
 
-| Data source       | Data location    | Previous workflow |
+| Data source       | Data location    | Previous pipeline |
 |-------------------|------------------|-------------------|
-| Harmonized Spanish National Forest Inventory (NFI) |`[emf_dataset_path]/ForestInventories/IFN_forestables/`| *IFN_forestables* |
+| Harmonized Spanish National Forest Inventory (NFI) |`[emf_dataset_path]/ForestInventories/IFN_forestables/`| *emf_ifn_forestables* |
 | Exact IFN coordinates |       `[emf_dataset_path]/ForestInventories/IFN_coordinates/`          | |
 | PNOA MDT 25 m     |            `[emf_dataset_path]/Topography/Spain/PNOA_MDT25_PROVINCES_ETRS89/`    | |
 | SoilGrids 2.0     |  `[emf_dataset_path]/Soils/Global/SoilGrids/`  | |
