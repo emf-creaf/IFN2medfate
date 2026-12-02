@@ -19,7 +19,7 @@ for(ir in 1:2) {
   huse <- huses[ir]
   for(ifn in c("IFN2", "IFN3", "IFN4")) {
     cat(paste0("\n Region: ", region, " IFN: ", ifn, "\n"))
-    final_sf <- readRDS(paste0("Products/", ifn,"/",region,"/",ifn,"_",region_small,"_final_ETRS89", huse,".rds"))
+    final_sf <- readRDS(paste0("data/SpParamsMED/", ifn,"/",region,"/",ifn,"_",region_small,"_final_ETRS89", huse,".rds"))
     sf_red <- final_sf[sample(1:nrow(final_sf), nsampleplots),]
     res_day <- spwb_spatial_day(sf_red, SpParams = SpParamsMED, meteo=examplemeteo, date = as.Date("2001-02-01"),
                                 local_control = control)
