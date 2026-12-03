@@ -1,0 +1,27 @@
+library(medfateland)
+test_IFN3_01_WGS84 <- readRDS("~/mcaceres_work/model_initialisation/medfate_initialisation/IFN2medfate/data/SpParamsES/IFN3/test/test_IFN3_01_WGS84.rds")
+not_ok = test_IFN3_01_WGS84$spwb_sureau!="OK"
+sf_province <- readRDS("~/mcaceres_work/model_initialisation/medfate_initialisation/IFN2medfate/data/SpParamsES/IFN3/soilmod/IFN3_01_soilmod_WGS84.rds")
+province <- "01"
+year <- 2000
+interp <- meteoland::read_interpolator(paste0("~/emf_datasets/Climate/Spain/Historic/calibrated/AEMET_", province, "_daily_interpolator_", year, ".nc"))
+
+sf_province <- sf_province |> 
+  medfateland::check_topography(missing_action = "default") |>
+  medfateland::check_soils(missing_action = "default") |>
+  medfateland::check_forests(SpParams = traits4models::SpParamsES, missing_action = "filter")
+
+control_sureau <- medfate::defaultControl(transpirationMode = "Sureau", soilDomains = "buckets", rhizosphereOverlap = "total")
+control_sureau$subdailyResults <- TRUE
+sf_ver_spwb_sureau <- medfateland::spwb_spatial(sf_province[which(not_ok),], SpParams = traits4models::SpParamsES, 
+                                                meteo = interp,  keep_results = TRUE,
+                                                local_control = control_sureau, parallelize = FALSE, 
+                                                num_cores = parallel::detectCores()-1, progress = TRUE)
+
+f_verification_spwb<-function(object, ...) {
+  stats <- list(NA_WB = sum(is.na(object$WaterBalance)),
+                NA_STAND = sum(is.na(object$Stand)))
+  if(stats$NA_WB == 0) return("OK")
+  return(stats)
+}
+lapply(sf_ver_spwb_sureau$result, f_verification_spwb)

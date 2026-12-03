@@ -1,5 +1,5 @@
 test_province <- function(sf_province, 
-                          ifn, province) {
+                          ifn, province, spain_climate_path) {
   control_granier <- medfate::defaultControl(transpirationMode = "Granier", soilDomains = "buckets", rhizosphereOverlap = "total")
   control_granier$leafResults <- FALSE
   control_granier$plantResults <- FALSE
@@ -14,11 +14,23 @@ test_province <- function(sf_province,
   cli::cli_h1(paste0("Testing ", ifn, " province ", province))
   cli::cli_progress_step("Checking")
   sf_province <- sf_province |> 
-    medfateland::check_topography(missing_action = "default") |>
-    medfateland::check_soils(missing_action = "default") |>
-    medfateland::check_forests(SpParams = traits4models::SpParamsES, missing_action = "filter")
+    medfateland::check_topography(missing_action = "default", verbose = FALSE) |>
+    medfateland::check_soils(missing_action = "default", verbose = FALSE) |>
+    medfateland::check_forests(SpParams = traits4models::SpParamsES, missing_action = "filter", verbose = FALSE)
 
   f_verification_spwb<-function(object, ...) {
+    stats <- list(NA_WB = sum(is.na(object$WaterBalance)),
+                  NA_STAND = sum(is.na(object$Stand)))
+    if(stats$NA_WB == 0) return("OK")
+    return(stats)
+  }
+  f_verification_growth<-function(object, ...) {
+    stats <- list(NA_WB = sum(is.na(object$WaterBalance)),
+                  NA_STAND = sum(is.na(object$Stand)))
+    if(stats$NA_WB == 0) return("OK")
+    return(stats)
+  }
+  f_verification_fordyn<-function(object, ...) {
     stats <- list(NA_WB = sum(is.na(object$WaterBalance)),
                   NA_STAND = sum(is.na(object$Stand)))
     if(stats$NA_WB == 0) return("OK")
@@ -31,7 +43,7 @@ test_province <- function(sf_province,
   }
   cli::cli_progress_step("Interpolator loading")
   year <- 2000
-  interp <- meteoland::read_interpolator(paste0("~/emf_datasets/Climate/Spain/Historic/calibrated/AEMET_", province, "_daily_interpolator_", year, ".nc"))
+  interp <- meteoland::read_interpolator(paste0(spain_climate_path, "Historic/calibrated/AEMET_", province, "_daily_interpolator_", year, ".nc"))
 
 
   # sel <- 1:nrow(sf_province)
@@ -40,35 +52,53 @@ test_province <- function(sf_province,
   sf_out <- sf_province |>
     dplyr::select(id)
   
+  cli::cli_progress_step("Initializing spwb with Granier")
+  init_spwb_granier <- medfateland::initialize_landscape(sf_province, SpParams = traits4models::SpParamsES, 
+                                                         model = "spwb", local_control = control_granier, 
+                                                         progress = FALSE)
+  
   cli::cli_progress_step("Testing spwb with Granier")
-  sf_ver_spwb_granier <- medfateland::spwb_spatial(sf_province, SpParams = traits4models::SpParamsES, 
+  sf_ver_spwb_granier <- medfateland::spwb_spatial(init_spwb_granier, SpParams = traits4models::SpParamsES, 
                                                    meteo = interp, summary_function = f_verification_spwb, keep_results = FALSE,
                                                    local_control = control_granier, parallelize = TRUE, 
-                                                   num_cores = parallel::detectCores()-1, progress = TRUE)
+                                                   num_cores = parallel::detectCores()-1, progress = FALSE)
   sf_out[["spwb_granier"]] <- sf_ver_spwb_granier$summary
   f_problematic_plot_list(sf_ver_spwb_granier)
 
+  
+  cli::cli_progress_step("Initializing growth with Granier")
+  init_growth_granier <- medfateland::initialize_landscape(sf_province, SpParams = traits4models::SpParamsES, 
+                                                           model = "growth", local_control = control_granier, 
+                                                           progress = FALSE)
   cli::cli_progress_step("Testing growth with Granier")
-  sf_ver_growth_granier <- medfateland::growth_spatial(sf_province, SpParams = traits4models::SpParamsES, 
-                                                       meteo = interp, summary_function = f_verification_spwb, keep_results = FALSE,
+  sf_ver_growth_granier <- medfateland::growth_spatial(init_growth_granier, SpParams = traits4models::SpParamsES, 
+                                                       meteo = interp, summary_function = f_verification_growth, keep_results = FALSE,
                                                        local_control = control_granier, parallelize = TRUE, 
-                                                       num_cores = parallel::detectCores()-1, progress = TRUE)
+                                                       num_cores = parallel::detectCores()-1, progress = FALSE)
   sf_out[["growth_granier"]] <- sf_ver_growth_granier$summary
   f_problematic_plot_list(sf_ver_growth_granier)
   
+  cli::cli_progress_step("Initializing spwb with Sureau")
+  init_spwb_sureau <- medfateland::initialize_landscape(sf_province, SpParams = traits4models::SpParamsES, 
+                                                           model = "spwb", local_control = control_sureau, 
+                                                           progress = FALSE)
   cli::cli_progress_step("Testing spwb with Sureau")
-  sf_ver_spwb_sureau <- medfateland::spwb_spatial(sf_province, SpParams = traits4models::SpParamsES, 
+  sf_ver_spwb_sureau <- medfateland::spwb_spatial(init_spwb_sureau, SpParams = traits4models::SpParamsES, 
                                                   meteo = interp, summary_function = f_verification_spwb, keep_results = FALSE,
                                                   local_control = control_sureau, parallelize = TRUE, 
-                                                  num_cores = parallel::detectCores()-1, progress = TRUE)
+                                                  num_cores = parallel::detectCores()-1, progress = FALSE)
   sf_out[["spwb_sureau"]] <- sf_ver_spwb_sureau$summary
   f_problematic_plot_list(sf_ver_spwb_sureau)
 
+  cli::cli_progress_step("Initializing growth with Sureau")
+  init_growth_sureau <- medfateland::initialize_landscape(sf_province, SpParams = traits4models::SpParamsES, 
+                                                          model = "growth", local_control = control_sureau, 
+                                                          progress = FALSE)
   cli::cli_progress_step("Testing growth with Sureau")
-  sf_ver_growth_sureau <- medfateland::growth_spatial(sf_province[sel,], SpParams = traits4models::SpParamsES, 
-                                                      meteo = interp, summary_function = f_verification_spwb, keep_results = FALSE,
+  sf_ver_growth_sureau <- medfateland::growth_spatial(init_growth_sureau, SpParams = traits4models::SpParamsES, 
+                                                      meteo = interp, summary_function = f_verification_growth, keep_results = FALSE,
                                                       local_control = control_sureau, parallelize = TRUE, 
-                                                      num_cores = parallel::detectCores()-1, progress = TRUE)
+                                                      num_cores = parallel::detectCores()-1, progress = FALSE)
   sf_out[["growth_sureau"]] <- sf_ver_growth_sureau$summary
   f_problematic_plot_list(sf_ver_growth_sureau)
   

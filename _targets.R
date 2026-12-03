@@ -17,7 +17,8 @@ tar_source("R/SpParamsES/3_Test_provinces_medfateland.R")
 
 # Data sources path to be changed in server
 emf_dataset_path <- "~/emf_datasets/"
-
+spain_climate_path <- "~/emf_datasets/Climate/Products/InterpolationData/Spain/"
+  
 # Replace the target list below with your own:
 values <- tidyr::expand_grid(
   ifn = c("IFN2", "IFN3", "IFN4"),
@@ -37,7 +38,7 @@ mapped <- tar_map(
   tar_target(soil_corrected,
              soil_correction_province(sf_created, emf_dataset_path, ifn, province)),
   tar_target(test,
-             test_province(soil_corrected, ifn, province),
+             test_province(soil_corrected, ifn, province, spain_climate_path),
              deployment = "main")
 )
 list(mapped)
