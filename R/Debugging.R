@@ -1,4 +1,26 @@
 library(medfateland)
+
+
+# Find plots with problems ------------------------------------------------
+fl<- list.files("data/SpParamsES/IFN3/test/", full.names = TRUE)
+res <-dplyr::bind_rows(lapply(as.list(fl), readRDS))
+
+not_ok_spwb_granier <- unlist(lapply(res$spwb_granier, function(x) x[[1]]!="OK"))
+which(not_ok_spwb_granier)
+
+not_ok_growth_granier <- unlist(lapply(res$growth_granier, function(x) x[[1]]!="OK"))
+which(not_ok_growth_granier)
+
+not_ok_spwb_sureau <- unlist(lapply(res$spwb_sureau, function(x) x[[1]]!="OK"))
+which(not_ok_spwb_sureau)
+
+not_ok_growth_sureau <- unlist(lapply(res$growth_sureau, function(x) x[[1]]!="OK"))
+which(not_ok_growth_sureau)
+
+res[which(not_ok_spwb_sureau)[1],]
+
+
+# Debug particular plots ---------------------------------------------------
 test_IFN3_01_WGS84 <- readRDS("~/mcaceres_work/model_initialisation/medfate_initialisation/IFN2medfate/data/SpParamsES/IFN3/test/test_IFN3_01_WGS84.rds")
 not_ok = test_IFN3_01_WGS84$spwb_sureau!="OK"
 sf_province <- readRDS("~/mcaceres_work/model_initialisation/medfate_initialisation/IFN2medfate/data/SpParamsES/IFN3/soilmod/IFN3_01_soilmod_WGS84.rds")

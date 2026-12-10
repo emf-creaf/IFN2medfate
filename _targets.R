@@ -22,7 +22,7 @@ spain_climate_path <- "~/emf_datasets/Climate/Products/InterpolationData/Spain/"
 # Replace the target list below with your own:
 values <- tidyr::expand_grid(
   ifn = c("IFN2", "IFN3", "IFN4"),
-  province = c("01","02","03","04", "05","06", "07", "08", "09", as.character(10:34), "36", "37", as.character(39:40))
+  province = c("01","02","03","04", "05","06", "07", "08", "09", as.character(10:34), "36", "37", as.character(39:50))
 )
 is_ifn  <- rep(TRUE, nrow(values))
 for(i in 1:nrow(values)) {
