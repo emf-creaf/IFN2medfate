@@ -2,24 +2,16 @@ library(medfateland)
 
 
 # Find plots with problems ------------------------------------------------
-fl<- list.files("data/SpParamsES/IFN3/test/", full.names = TRUE)
+fl<- list.files("data/SpParamsES/IFN4/test/", full.names = TRUE)
 res <-dplyr::bind_rows(lapply(as.list(fl), readRDS))
 
 not_ok_spwb_granier <- unlist(lapply(res$spwb_granier, function(x) x[[1]]!="OK"))
-which(not_ok_spwb_granier)
-
 not_ok_growth_granier <- unlist(lapply(res$growth_granier, function(x) x[[1]]!="OK"))
-which(not_ok_growth_granier)
-print(res[which(not_ok_growth_granier),], n=23)
-
 not_ok_spwb_sureau <- unlist(lapply(res$spwb_sureau, function(x) x[[1]]!="OK"))
-which(not_ok_spwb_sureau)
-print(res[which(not_ok_spwb_sureau),], n=23)
-
 not_ok_growth_sureau <- unlist(lapply(res$growth_sureau, function(x) x[[1]]!="OK"))
-which(not_ok_growth_sureau)
 
-# res[which(not_ok_spwb_sureau)[1],]
+print(res[which(not_ok_spwb_granier | not_ok_growth_granier | not_ok_spwb_sureau | not_ok_growth_sureau),], n=23)
+
 
 
 # Debug particular plots ---------------------------------------------------
