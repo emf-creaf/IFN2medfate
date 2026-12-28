@@ -14,6 +14,7 @@ tar_option_set(
 tar_source("R/SpParamsES/1_Process_provinces.R")
 tar_source("R/SpParamsES/2_Soil_correction_provinces.R")
 tar_source("R/SpParamsES/3_Test_provinces_medfateland.R")
+tar_source("R/SpParamsES/4_Test_provinces_IFNallometry.R")
 
 # Data sources path to be changed in server
 emf_dataset_path <- "~/emf_datasets/"
@@ -39,6 +40,8 @@ mapped <- tar_map(
              soil_correction_province(sf_created, emf_dataset_path, ifn, province)),
   tar_target(test,
              test_province(soil_corrected, ifn, province, spain_climate_path),
-             deployment = "main")
+             deployment = "main"),
+  tar_target(test_allometry,
+             test_province_allometries(soil_corrected, ifn, province))
 )
 list(mapped)
