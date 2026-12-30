@@ -4,7 +4,7 @@
 ## What the workflow does?
 
 + Creates `sf` objects for package **medfateland** for each province and forest inventory survey (IFN2, IFN3 and IFN4).
-+ Tests the resulting objects using one day simulation
++ Tests the resulting objects using one year simulation with `spwb()` and `growth()`, using Granier and Sureau transpiration modes.
 
 ## Where it can be run?
 + The workflow has been developed for Miquel's **laptop**, but can be run at **EMF server**, as long as source `emf_dataset_path` is updated in `_targets.R`.

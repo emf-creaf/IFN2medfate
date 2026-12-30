@@ -16,7 +16,7 @@ test_province <- function(sf_province,
   sf_province <- sf_province |> 
     medfateland::check_topography(missing_action = "default", verbose = FALSE) |>
     medfateland::check_soils(missing_action = "default", verbose = FALSE) |>
-    medfateland::check_forests(SpParams = traits4models::SpParamsES, missing_action = "filter", verbose = FALSE)
+    medfateland::check_forests(SpParams = traits4models::SpParamsES, missing_action = "filter", zero_action = "filter", verbose = FALSE)
 
   f_verification_spwb<-function(object, ...) {
     stats <- list(NA_WB = sum(is.na(object$WaterBalance)),
@@ -61,6 +61,7 @@ test_province <- function(sf_province,
   cli::cli_progress_step("Initializing spwb with Granier")
   init_spwb_granier <- medfateland::initialize_landscape(sf_province, SpParams = traits4models::SpParamsES, 
                                                          model = "spwb", local_control = control_granier, 
+                                                         parallelize = parallelize, num_cores = parallel::detectCores()-1,
                                                          progress = FALSE)
   
   cli::cli_progress_step("Testing spwb with Granier")
@@ -75,6 +76,7 @@ test_province <- function(sf_province,
   cli::cli_progress_step("Initializing growth with Granier")
   init_growth_granier <- medfateland::initialize_landscape(sf_province, SpParams = traits4models::SpParamsES, 
                                                            model = "growth", local_control = control_granier, 
+                                                           parallelize = parallelize, num_cores = parallel::detectCores()-1,
                                                            progress = FALSE)
   cli::cli_progress_step("Testing growth with Granier")
   sf_ver_growth_granier <- medfateland::growth_spatial(init_growth_granier, SpParams = traits4models::SpParamsES, 
@@ -86,8 +88,9 @@ test_province <- function(sf_province,
   
   cli::cli_progress_step("Initializing spwb with Sureau")
   init_spwb_sureau <- medfateland::initialize_landscape(sf_province, SpParams = traits4models::SpParamsES, 
-                                                           model = "spwb", local_control = control_sureau, 
-                                                           progress = FALSE)
+                                                        model = "spwb", local_control = control_sureau, 
+                                                        parallelize = parallelize, num_cores = parallel::detectCores()-1,
+                                                        progress = FALSE)
   cli::cli_progress_step("Testing spwb with Sureau")
   sf_ver_spwb_sureau <- medfateland::spwb_spatial(init_spwb_sureau, SpParams = traits4models::SpParamsES, 
                                                   meteo = interp, summary_function = f_verification_spwb, keep_results = keep_results,
@@ -99,6 +102,7 @@ test_province <- function(sf_province,
   cli::cli_progress_step("Initializing growth with Sureau")
   init_growth_sureau <- medfateland::initialize_landscape(sf_province, SpParams = traits4models::SpParamsES, 
                                                           model = "growth", local_control = control_sureau, 
+                                                          parallelize = parallelize, num_cores = parallel::detectCores()-1,
                                                           progress = FALSE)
   cli::cli_progress_step("Testing growth with Sureau")
   sf_ver_growth_sureau <- medfateland::growth_spatial(init_growth_sureau, SpParams = traits4models::SpParamsES, 

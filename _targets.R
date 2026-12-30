@@ -7,7 +7,7 @@ library(tarchetypes)
 tar_option_set(
   packages = c("tibble", "sf", "medfate", "medfateland", "terra", "dplyr", "cli"),
   format = "qs",
-  controller = crew::crew_controller_local(workers = 10) # Workers to be changed in server
+  controller = crew::crew_controller_local(workers = 20) # Workers to be changed in server
 )
 
 # Run the R scripts in the R/ folder with your custom functions:
@@ -38,10 +38,10 @@ mapped <- tar_map(
              process_province(emf_dataset_path, ifn, province)),
   tar_target(soil_corrected,
              soil_correction_province(sf_created, emf_dataset_path, ifn, province)),
+  tar_target(test_allometry,
+             test_province_allometries(soil_corrected, ifn, province)),
   tar_target(test,
              test_province(soil_corrected, ifn, province, spain_climate_path),
-             deployment = "main"),
-  tar_target(test_allometry,
-             test_province_allometries(soil_corrected, ifn, province))
+             deployment = "main")
 )
 list(mapped)

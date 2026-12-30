@@ -66,7 +66,7 @@ process_province<-function(emf_dataset_path,
     if(nrow(ifn_prov_best)>0) {
       cli::cli_progress_step(paste0("Processing ", nrow(ifn_prov_best), " plots with 'best' coordinates"))
       y_best <- ifn_prov_best |> 
-        dplyr::mutate(version = ifn) |>
+        dplyr::mutate(version = tolower(ifn)) |>
         medfateland::parse_forestable(keepUnfilteredCopy = TRUE, 
                                       progress = progress)
     } else {
@@ -78,7 +78,7 @@ process_province<-function(emf_dataset_path,
     if(nrow(ifn_prov_other)>0) {
       cli::cli_progress_step(paste0("Processing ", nrow(ifn_prov_other), " remaining plots"))
       y_other <- ifn_prov_other |>
-        dplyr::mutate(version = ifn) |>
+        dplyr::mutate(version = tolower(ifn)) |>
         medfateland::parse_forestable(keepUnfilteredCopy = TRUE, 
                                       progress = progress)
       cli::cli_progress_step("Merging")
